@@ -1,7 +1,8 @@
-import AiRecommendCard from '@/components/aiRecommendCard';
-import MaintenanceItemsCard from '@/components/maintenanceItemsCard';
-import MyBikeCard from '@/components/myBikeCard';
-import RecentLogCard from '@/components/recentLogCard';
+import AiRecommendCard from "@/components/AiRecommendCard";
+import MaintenanceItemsCard from "@/components/MaintenanceItemsCard";
+import MyBikeCard from "@/components/MyBikeCard";
+import RecentLogCard from "@/components/RecentLogCard";
+
 
 export default function Home() {
   return (

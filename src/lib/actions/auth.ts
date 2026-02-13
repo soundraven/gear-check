@@ -2,6 +2,7 @@
 
 import { signUpSchema } from "@/lib/validations/auth"
 import { createClient } from "@/utils/supabase/server"
+import { redirect } from "next/navigation"
 
 export type SignUpState = {
   error?: string | null
@@ -41,4 +42,19 @@ export async function signUpAction(prevState: SignUpState | null, formData: Form
   }
 
   return { data, success: true, error: null };
+}
+
+export async function signInWithOAuthAction(provider: 'google' | 'kakao') { 
+  const supabase = await createClient()
+
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider,
+    options: {
+      redirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/callback`,
+    },
+  })
+
+  if (data.url) { 
+    redirect(data.url)
+  }
 }

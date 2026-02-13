@@ -3,6 +3,8 @@ import localFont from 'next/font/local';
 
 import './globals.css';
 import Link from 'next/link';
+import Header from '@/components/Header';
+import ProfileInitializer from '@/components/ProfileInitializer';
 
 export const metadata: Metadata = {
   title: 'GearCheck',
@@ -24,12 +26,11 @@ export default function RootLayout({
   return (
     <html lang="ko" className={pretendard.variable}>
       <body className={`${pretendard.className} bg-gray-100 antialiased`}>
+        {/* 유저 정보 로드용 클라이언트 컴포넌트 */}
+        <ProfileInitializer></ProfileInitializer>
         <div className="mx-auto flex min-h-screen max-w-md flex-col bg-gray-50 shadow-sm">
-          {/* <header className="sticky top-0 z-20 border-b bg-white p-4">
-            <Link href="/" className="text-brand-600 text-xl font-bold">
-              GearCheck
-            </Link>
-          </header> */}
+
+          <Header></Header>
 
           <main className="flex-1 p-4">{children}</main>
 

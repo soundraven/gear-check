@@ -1,3 +1,6 @@
+Need to install the following packages:
+supabase@2.76.8
+Ok to proceed? (y) 
 export type Json =
   | string
   | number
@@ -115,19 +118,22 @@ export type Database = {
       }
       profiles: {
         Row: {
+          avatar_url: string | null
           created_at: string
           id: string
-          username: string | null
+          nickname: string | null
         }
         Insert: {
+          avatar_url?: string | null
           created_at?: string
           id?: string
-          username?: string | null
+          nickname?: string | null
         }
         Update: {
+          avatar_url?: string | null
           created_at?: string
           id?: string
-          username?: string | null
+          nickname?: string | null
         }
         Relationships: []
       }
